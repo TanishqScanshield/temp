@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="mainAfterClick.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <title>Scan Sheild : Your destination for protacting yourself</title>
+</head>
+
+<body>
+    <div class="background"></div>
+    <div class="menu-area position-menu-default">
+        <div class="menu-header">
+            <h2>SCAN SHEILD</h2>
+            <button id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="menu-nav">
+            <!-- <a href="#" class="menu-item"><i class="fa-solid fa-shield-halved"></i> </a> -->
+            <a href="#" class="menu-item"><i class="fa-solid fa-link"></i> Scan URL</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-chart-line"></i> Statistics</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+        <div class="menu-footer">
+            <p>Open Source</p>
+            <p class="version">v1.0.0</p>
+        </div>
+    </div>
+    <div class="menu-disable-area disable-area-display"></div>
+    <header>
+        <button id="header-menu-btn"><i class="fa-solid fa-lines-leaning"></i></button>
+        <div class="header-scan-sheild">SCAN SHEILD</div>
+    </header>
+
+    <main class="container main-after-click">
+        <div class="front-text-area-after-click">SCAN STAY AWARE
+            <div>
+                <div class="front-info-text-area-after-click">upload files or past links here
+                    <div></div>
+                </div>
+
+                <form class="front-input-area-after-click" id="scanForm" action="/scan" method="POST">
+                    <div class="input-after-click"><input name="url" id="text-input" class="text-input-after-click" type="text" placeholder="Upload Files, URL's, etc...." required>
+                        <div class="upload-after-click"><i class="fa-solid fa-arrow-up-from-bracket fa-2xs"></i></div>
+                        <input type="file" id="hiddenFileInput" style="display: none;">
+                    </div><button class="btn-after-click" type="submit">SCAN</button>
+                </form>
+
+                <div class="front-down-text-area-after-click">OpenSource <span class="span1">Upload files, URL's or
+                        paths.
+                        Instantly verify files links. </sapn>
+                </div>
+            </div>
+        </div>
+        <div class="afterClick-info-area-active">
+            <div class="graph-penel">
+                <div class="graphBox"></div>
+                <div class="fileInfoBox">
+                    <div class="fileName"></div>
+                    <div class="fileType"></div>
+                </div>
+            </div>
+            <div class="scoreBoard"></div>
+        </div>
+
+        <div class="result-area">
+            <h1>🔎 Scan Result</h1>
+
+            <% if (typeof result !=="undefined" ) { %>
+                <p><strong>Scanned URL:</strong>
+                    <%= result.data.attributes.url %>
+                </p>
+                <p><strong>Scan Date:</strong>
+                    <%= result.data.attributes.last_analysis_date ? new Date(result.data.attributes.last_analysis_date *
+                        1000).toLocaleString() : "Not available" %>
+                </p>
+
+                <p><strong>Analysis Stats:</strong></p>
+                <ul>
+                    <li><strong>Harmless:</strong>
+                        <%= result.data.attributes.last_analysis_stats.harmless %>
+                    </li>
+                    <li><strong>Malicious:</strong>
+                        <%= result.data.attributes.last_analysis_stats.malicious %>
+                    </li>
+                    <li><strong>Suspicious:</strong>
+                        <%= result.data.attributes.last_analysis_stats.suspicious %>
+                    </li>
+                    <li><strong>Undetected:</strong>
+                        <%= result.data.attributes.last_analysis_stats.undetected %>
+                    </li>
+                </ul>
+
+                <% } else { %>
+                    <p class="error">
+                        <%= error %>
+                    </p>
+                    <% } %>
+
+                        <a href="/">🔙 Scan Another URL</a>
+
+        </div>
+    </main>
+
+    <script src="/src/index.js"></script>
+    <script src="/src/sript.js"></script>
+</body>
+
+
+</html>
+
+
+
+

@@ -1,0 +1,60 @@
+:root {
+    --green: rgb(72, 255, 213);
+    --blue: rgb(5, 37, 65);
+    --white: #f4f3ee;
+}
+
+* {
+    color: var(--white);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    background-color: var(--blue);
+}
+
+header {
+    height: 10dvh;
+    width: 95%;
+    position: fixed;
+    top: 3dvh;
+    border: 4px solid var(--green);
+    background-color: var(--blue);
+    border-radius: 1rem;
+    font-size: 200%;
+    display: flex;
+    justify-content: space-between;
+    .headerEle {
+        text-align: center;
+        align-content: center;
+        padding-inline: 1rem;
+        i {
+            color: var(--green);
+        }
+    }
+}
+
+#container {
+    border: 4px solid var(--green);
+    height: 60dvh;
+    width: 70%;
+    position: fixed;
+    top: 20dvh;
+    border-radius: 1rem;
+    .baseText {
+        font-size: 250%;
+        margin: 2rem;
+        .base-lower-text {
+            font-size: 40%;
+        }
+    }
+    .input-section {
+        border: 1px solid red;
+        height: 50px;
+        .input {
+            height: 100%;
+            width: 40%;
+        }
+    }
+}
